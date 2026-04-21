@@ -1,0 +1,83 @@
+<div class="carousel_slide_container">
+    <div id="carousel_slide" class="carousel_slide_body">
+        <div class="carousel_slide_text_container">
+            <h1 class="text1">Service 1: Website Development</h1>
+        </div>
+        <div class="cta">
+            <a class="btn btn-lg btn-primary" href="mailto:info@example.com">Get in touch</a>
+        </div>
+    </div>
+    <style>
+        .carousel_slide_container{
+            width: 100vw;
+            display: flex;
+            flex-direction: column;
+            justify-content: left;
+            align-items: left;
+        }
+        .carousel_slide_text_container{
+            width: 50%;
+            height: 30vw;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--background) !important;
+            align-content: center;
+            flex-wrap: wrap;
+            margin-left: -5vw;
+            color: var(--background) !important;
+            &> .text1, &> .text2{
+                color: var(--background) !important;
+            }
+        }
+        .carousel_slide_body{
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: center;
+            justify-items: center;
+            align-content: center;
+            align-items: center;
+            padding: 1rem;
+            padding-top: 20vh;
+            &> .text1, &> .text2{
+                justify-content: center;
+            }
+        }
+        .cta{
+            margin: auto;
+        }
+        @media screen and (max-width: 1000px){
+            .carousel_slide_container{
+                width: 100vw;
+            }
+            .carousel_slide_image{
+                width: 100%;
+            }
+        }
+    </style>
+    <script>
+        (function(){
+            function init(data){
+                console.log("menu item data ", data)
+                const element = document.getElementById(`${data.id}`)
+                element.querySelector(".text1").innerText = data.text1
+                element.querySelector(".cta").querySelector("a").href = data.cta_url
+                element.querySelector(".cta").querySelector("a").innerText = data.cta
+                element.querySelector(".carousel_slide_container").style.backgroundImage = `url(${data.bg_image_url})`
+                element.querySelector(".carousel_slide_container").style.backgroundSize = "cover"
+                element.querySelector(".carousel_slide_container").style.backgroundPosition = "center"
+                element.querySelector(".carousel_slide_container").style.backgroundRepeat = "no-repeat"
+                element.querySelector(".carousel_slide_container").style.backgroundopacity = "0.1"
+                element.querySelector(".carousel_slide_container").style.backgroundBlendMode = "multiply"
+                element.classList.add("slide")
+            }
+            
+
+            window.componentRegistry.register("carousel_slide", init)
+        })()
+    </script>
+</div>

@@ -1,0 +1,79 @@
+<div class="carousel_hero_container">
+    <style>
+        .carousel_hero_container{
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            
+        }
+        .carousel_hero_body{
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            flex-direction: row;
+            justify-content: center;
+            justify-items: center;
+            align-items: center;
+            margin: auto;
+        }
+        .cta{
+            margin: 2rem 0;
+        }
+        .title{
+            font-size: clamp(2rem, 5vw, 4rem) !important;
+            text-align: center;
+            /* border-bottom: 1px solid black; */
+        }
+        @media screen and (max-width: 1000) {
+            .carousel_hero_container{
+                margin-top: 0 !important;
+            }
+            
+        }
+    </style>
+    <script>
+        (function(){
+            let active_slide = 0
+
+            function next_slide(hero) {
+                let slides = hero.querySelectorAll(".slot")
+                let len = slides.length
+                console.log("carousel hero slides ", slides)
+                
+                slides.forEach((element)=> {
+                    // console.log("carousel hero processing slide ", element.id)
+                    if (slides[active_slide].id == element.id){
+                        console.log("carousel hero found active slide ", element.id)
+                        element.classList.add("active")
+                    } else {
+                        element.classList.remove("active")
+                    }
+                });
+                console.log("carousel hero active slide ", active_slide)
+                setTimeout(() => {
+                    active_slide = (active_slide + 1) % len
+                    next_slide(hero)
+                }, 5000);
+            }
+            function init(data){
+                console.log("carousel hero data ", data)
+                const hero = document.getElementById(`${data.id}`)
+                hero.style.setProperty('--font_size_title', `${parseInt(document.body.style.getPropertyValue('--font_size_h1'))*2}px`)
+                console.log(hero.style.getPropertyValue('--font_size_title'))
+                hero.style.display = "flex"
+                hero.style.flexDirection = "row"
+                hero.style.flexWrap = "nowrap"
+                hero.style.width = "100%"
+                hero.style.height = "100%" 
+                hero.style.marginTop = "0"
+                next_slide(hero)
+            }
+
+            window.componentRegistry.register("carousel_hero", init)
+        })()
+    </script>
+</div>
